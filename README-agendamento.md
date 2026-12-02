@@ -1,6 +1,6 @@
 # Pré-agendamento — Barbearia Rafael Toledo
 
-Página independente para complementar o site institucional. O arquivo index.html não foi alterado.
+Fluxo de solicitação de horário integrado ao site institucional.
 
 ## Arquivos
 - agendamento.html: estrutura da experiência.
@@ -17,11 +17,13 @@ Página independente para complementar o site institucional. O arquivo index.htm
 ## Configuração obrigatória
 No início de assets/js/agendamento.js, edite CONFIG para confirmar:
 - duração de cada serviço;
-- dias e horários de funcionamento das unidades (ambas configuradas de segunda a sábado, das 09h às 20h);
+- dias e horários de funcionamento cadastrados para cada unidade;
 - número de WhatsApp correto por unidade;
 - antecedência máxima permitida.
 
-As duas unidades estão configuradas com o mesmo funcionamento: segunda a sábado, das 09h às 20h. Cada unidade mantém sua própria seleção no fluxo e é identificada individualmente na mensagem enviada ao WhatsApp. O botão final usa o WhatsApp principal publicado no site; confirme se esse é o contato correto para ambas.
+O Passo da Mangueira usa o funcionamento cadastrado de segunda a sábado, das 09h às 20h. Na matriz, o cliente informa a data de preferência e combina o horário com a equipe. A solicitação identifica a unidade escolhida e usa o WhatsApp principal publicado no site.
+
+Os links do site podem iniciar o fluxo com o serviço (`?servico=barba`) ou a unidade (`?unidade=pedras`) selecionados.
 
 ## Limitação desta versão
 Esta é uma primeira versão de frontend. O calendário gera opções com base no horário cadastrado, mas não consulta uma agenda compartilhada. Portanto, não sabe quais horários já foram ocupados, não bloqueia reservas concorrentes, não grava agendamentos em banco de dados e não confirma horários automaticamente.
@@ -33,4 +35,4 @@ Para oferecer disponibilidade real, impedir conflitos e permitir gestão de agen
 ## Publicação
 https://gusdias-coder.github.io/barbearia-rafael-toledo/agendamento.html
 
-O index.html permanece intacto nesta entrega. Os botões atuais continuarão com seus destinos existentes até que o destino do botão de agendamento seja alterado separadamente.
+O site institucional aponta para `agendamento.html`. As propostas de planos mensais têm um fluxo separado de consulta pelo WhatsApp.

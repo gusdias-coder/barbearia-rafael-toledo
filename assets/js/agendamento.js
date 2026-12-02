@@ -10,10 +10,15 @@ const CONFIG={
   ],
   unidades:[
     {id:"mangueira",nome:"Passo da Mangueira",endereco:"Av. Eng. Francisco Rodolfo Simch, 207",whatsapp:"5551999438562",funcionamento:{1:["09:00","20:00"],2:["09:00","20:00"],3:["09:00","20:00"],4:["09:00","20:00"],5:["09:00","20:00"],6:["09:00","20:00"]}},
-    {id:"pedras",nome:"Matriz · Passo das Pedras",endereco:"Rua Ana Aurora do Amaral Lisboa, 343",whatsapp:"5551999438562",funcionamento:{1:["09:00","20:00"],2:["09:00","20:00"],3:["09:00","20:00"],4:["09:00","20:00"],5:["09:00","20:00"],6:["09:00","20:00"]}}
+    {id:"pedras",nome:"Matriz · Passo das Pedras",endereco:"Rua Ana Aurora do Amaral Lisboa, 343",whatsapp:"5551999438562",funcionamento:null}
   ]
 };
 const state={step:0,servico:null,unidade:null,data:null,horario:null,month:null};
+const params = new URLSearchParams(window.location.search);
+const selectedUnit = CONFIG.unidades.find(item => item.id === params.get("unidade"));
+state.unidade = selectedUnit ?? null;
+state.servico = CONFIG.servicos.find(item => item.id === params.get("servico")) ?? null;
+state.step = state.servico ? (state.unidade ? 2 : 1) : 0;
 const steps=[
  ["SERVIÇO","O que vamos fazer?","Selecione uma opção."],
  ["UNIDADE","Onde será o atendimento?","Escolha uma unidade."],
@@ -36,7 +41,26 @@ function render(){
 }
 function renderServices(){
  const grid=document.createElement("div");grid.className="option-grid";
- CONFIG.servicos.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="option-card";b.innerHTML='<span class="option-title">'+safe(item.nome)+'</span><span class="option-meta">'+'Aprox. '+item.duracao+' min</span><span class="option-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>';b.addEventListener("click",()=>{state.servico=item;go(1)});grid.append(b)});content.append(grid);
+ if (state.unidade) {
+  const preference = document.createElement("p");
+  preference.className = "availability-note";
+  preference.textContent = "Unidade selecionada: " + state.unidade.nome;
+  content.append(preference);
+ }
+ CONFIG.servicos.forEach(item=>{
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "option-card";
+  button.innerHTML = '<span class="option-title">' + safe(item.nome) + '</span><span class="option-desc">' + safe(item.descricao) + '</span><span class="option-meta">Aprox. ' + item.duracao + ' min</span>';
+  button.addEventListener("click",()=>{
+   state.servico = item;
+   state.data = null;
+   state.horario = null;
+   go(state.unidade ? 2 : 1);
+  });
+  grid.append(button);
+ });
+ content.append(grid);
 }
 function renderUnits(){
  const grid=document.createElement("div");grid.className="option-grid";
@@ -47,9 +71,20 @@ function renderCalendar(){
   const note=document.createElement("div");note.className="manual-note";note.innerHTML="<strong>Agenda sob consulta.</strong><br>O horário de funcionamento desta unidade ainda não está cadastrado no site. Escolha uma data de preferência; a equipe informa os horários disponíveis pelo WhatsApp.";
   const label=document.createElement("label");label.className="date-label";label.htmlFor="preferredDate";label.textContent="Sua data de preferência";
   const input=document.createElement("input");input.type="date";input.id="preferredDate";const now=new Date(),max=new Date();max.setDate(max.getDate()+CONFIG.diasAntecedencia);input.min=key(now);input.max=key(max);input.value=state.data||"";
-  const next=document.createElement("button");next.type="button";next.className="primary-button";next.textContent="Continuar";next.disabled=!state.data;
-  input.addEventListener("change",()=>{state.data=input.value;state.horario="A combinar";next.disabled=!state.data});
-  next.addEventListener("click",()=>go(4));const row=document.createElement("div");row.className="action-row";row.append(next);content.append(note,label,input,row);return;
+  const next=document.createElement("button");next.type="button";next.className="primary-button";next.textContent="Continuar";
+  function syncPreferredDate() {
+   state.data = input.validity.valid && input.value >= input.min && input.value <= input.max ? input.value : null;
+   state.horario = "A combinar";
+   next.disabled = !state.data;
+  }
+  input.addEventListener("input",syncPreferredDate);
+  input.addEventListener("change",syncPreferredDate);
+  next.addEventListener("click",()=>{
+   syncPreferredDate();
+   if (state.data) go(4);
+  });
+  syncPreferredDate();
+  const row=document.createElement("div");row.className="action-row";row.append(next);content.append(note,label,input,row);return;
  }
  if(!state.month)state.month=new Date(new Date().getFullYear(),new Date().getMonth(),1);
  const month=state.month,heading=document.createElement("div");heading.className="calendar-head";
@@ -59,8 +94,8 @@ function renderCalendar(){
  const next=document.createElement("button");next.type="button";next.className="icon-button";next.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';next.setAttribute("aria-label","Próximo mês");
  const today=new Date(),first=new Date(today.getFullYear(),today.getMonth(),1),last=new Date(today);last.setDate(last.getDate()+CONFIG.diasAntecedencia);
  prev.disabled=month<=first;next.disabled=month.getFullYear()>last.getFullYear()||(month.getFullYear()===last.getFullYear()&&month.getMonth()>=last.getMonth());
- prev.addEventListener("click",()=>{state.month=new Date(month.getFullYear(),month.getMonth()-1,1);renderCalendar()});
- next.addEventListener("click",()=>{state.month=new Date(month.getFullYear(),month.getMonth()+1,1);renderCalendar()});
+ prev.addEventListener("click",()=>{state.month=new Date(month.getFullYear(),month.getMonth()-1,1);render()});
+ next.addEventListener("click",()=>{state.month=new Date(month.getFullYear(),month.getMonth()+1,1);render()});
  controls.append(prev,next);heading.append(label,controls);
  const grid=document.createElement("div");grid.className="calendar-grid";
  ["D","S","T","Q","Q","S","S"].forEach(day=>{const el=document.createElement("span");el.className="weekday";el.textContent=day;grid.append(el)});
@@ -86,7 +121,10 @@ function whatsUrl(){
  const message=["Olá! Gostaria de solicitar um agendamento na Barbearia Rafael Toledo.","","*Detalhes da solicitação:*","Serviço: "+state.servico.nome,"Unidade: "+state.unidade.nome,"Endereço: "+state.unidade.endereco,"Data desejada: "+prettyDate(state.data),"Horário: "+(state.horario||"A combinar"),"","Podem confirmar a disponibilidade? Obrigado!"].join("\n");
  return "https://wa.me/"+(state.unidade.whatsapp||"5551999438562")+"?text="+encodeURIComponent(message);
 }
-$("#backButton").addEventListener("click",()=>{if(state.step>0)go(state.step-1)});
+$("#backButton").addEventListener("click",()=>{
+ if (state.step === 4 && !state.unidade.funcionamento) { go(2); return; }
+ if (state.step > 0) go(state.step - 1);
+});
 $("#restartButton").addEventListener("click",()=>{Object.assign(state,{step:0,servico:null,unidade:null,data:null,horario:null,month:null});render()});
 render();
 })();

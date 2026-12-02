@@ -10,6 +10,26 @@
 .card-footer{min-height:66px;padding:12px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #ffffff12}.back-button{padding:8px 0;border:0;background:none;color:var(--muted);font-size:.76rem;cursor:pointer}.back-button:hover{color:var(--amber-light)}.privacy-note{color:#81786b;font-size:.62rem;text-align:right}.trust-note{display:flex;align-items:center;gap:14px;margin-top:23px;color:var(--muted)}.trust-icon{width:36px;height:36px;display:grid;place-items:center;flex:0 0 36px;border:1px solid #c98b3245;border-radius:50%;color:var(--amber-light)}.trust-note p{margin:0;font-size:.7rem;line-height:1.7}.trust-note strong{color:#e9e0d1;font-weight:600}.site-footer{width:var(--page);margin:0 auto;padding:20px 0 28px;display:flex;justify-content:space-between;gap:15px;border-top:1px solid #ffffff16;color:#82796c;font-size:.58rem;letter-spacing:.14em}[hidden]{display:none!important}
 @media(max-width:600px){:root{--page:calc(100% - 32px)}.topbar{height:68px}.brand{font-size:.72rem;gap:9px}.brand img{width:36px;height:36px}.back-link{font-size:.68rem}.page-shell{padding-top:42px;padding-bottom:38px}.intro{margin-bottom:27px}.eyebrow{font-size:.56rem;letter-spacing:.12em}h1{font-size:clamp(3.4rem,17vw,4.8rem)}.intro-copy{font-size:.84rem;line-height:1.75}.card-top{min-height:56px;padding:0 18px}.booking-content{padding:26px 18px 27px;min-height:350px}h2{font-size:2.35rem}.step-description{font-size:.78rem;margin-bottom:22px}.option-grid{grid-template-columns:1fr;gap:8px}.option-card{min-height:83px;padding:14px 15px}.option-title{font-size:1.4rem}.unit-card{min-height:100px}.calendar-grid{gap:4px}.weekday{font-size:.56rem}.day-button{font-size:.72rem}.time-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.time-button{min-height:45px;font-size:.73rem}.card-footer{padding:12px 18px;align-items:flex-start;min-height:64px}.privacy-note{max-width:190px;line-height:1.5}.action-row .primary-button{width:100%}.summary-row{font-size:.7rem}.site-footer{font-size:.5rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+:root {
+  --bg: #151310;
+  --amber: #cb985d;
+  --amber-light: #e2b77d;
+  --display: "Playfair Display", Georgia, serif;
+  --body: "DM Sans", Arial, sans-serif;
+}
+
+h1, h2, .option-title, .month-label {
+  font-weight: 500;
+  text-transform: none;
+}
+
+h1 { line-height: 1; letter-spacing: -.055em; }
+h1 em { font-family: var(--display); font-size: 1em; font-weight: 500; }
+.intro-copy, .step-description, .availability-note, .manual-note { font-size: 1rem; }
+.option-meta, .unit-address, .summary-row, .summary-footnote, .date-label { font-size: .875rem; }
+.option-grid .option-title { font-size: 1.32rem; }
+.availability-note + .option-grid { margin-top: 14px; }
 /* Ícones vetoriais consistentes no lugar de caracteres e emojis */
 .back-link,.back-button{display:inline-flex;align-items:center;gap:8px}
 .back-link svg,.back-button svg,.icon-button svg,.option-check svg,.button-arrow svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -28,4 +48,26 @@
 #stepTitle:focus-visible{
   outline:none;
   box-shadow:none;
+}
+
+.booking-card {
+  overflow: hidden;
+  border-radius: 29px;
+}
+
+.topbar .brand img, .icon-button { border-radius: 50%; }
+.option-card, .day-button, .time-button, .empty-state, input[type=date] { border-radius: 14px; }
+.primary-button, .whatsapp-button { border-radius: 999px; }
+.availability-note, .manual-note { border-radius: 0 13px 13px 0; }
+.option-desc { display: block; margin-top: 7px; color: var(--muted); font-size: .875rem; }
+.option-meta { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #e2b77d19; color: var(--amber-light); }
+.icon-button { width: 44px; height: 44px; }
+.summary-row strong { overflow-wrap: anywhere; }
+input[type=date] { display: block; min-width: 0; min-height: 48px; font-size: 1rem; }
+
+@media (max-width: 600px) {
+  .booking-card { border-radius: 22px; }
+  .option-card { min-height: 98px; }
+  .back-link, .back-button { min-height: 44px; }
+  .summary-row { gap: 12px; }
 }
