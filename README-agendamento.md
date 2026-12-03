@@ -1,6 +1,6 @@
 # Pré-agendamento — Barbearia Rafael Toledo
 
-Fluxo de solicitação de horário integrado ao site institucional.
+Página independente para complementar o site institucional. O arquivo index.html não foi alterado.
 
 ## Arquivos
 - agendamento.html: estrutura da experiência.
@@ -17,13 +17,11 @@ Fluxo de solicitação de horário integrado ao site institucional.
 ## Configuração obrigatória
 No início de assets/js/agendamento.js, edite CONFIG para confirmar:
 - duração de cada serviço;
-- dias e horários de funcionamento cadastrados para cada unidade;
+- dias e horários de funcionamento das unidades (ambas configuradas de segunda a sábado, das 09h às 20h);
 - número de WhatsApp correto por unidade;
 - antecedência máxima permitida.
 
-O Passo da Mangueira usa o funcionamento cadastrado de segunda a sábado, das 09h às 20h. Na matriz, o cliente informa a data de preferência e combina o horário com a equipe. A solicitação identifica a unidade escolhida e usa o WhatsApp principal publicado no site.
-
-Os links do site podem iniciar o fluxo com o serviço (`?servico=barba`) ou a unidade (`?unidade=pedras`) selecionados.
+As duas unidades estão configuradas com o mesmo funcionamento: segunda a sábado, das 09h às 20h. Cada unidade mantém sua própria seleção no fluxo e é identificada individualmente na mensagem enviada ao WhatsApp. O botão final usa o WhatsApp principal publicado no site; confirme se esse é o contato correto para ambas.
 
 ## Limitação desta versão
 Esta é uma primeira versão de frontend. O calendário gera opções com base no horário cadastrado, mas não consulta uma agenda compartilhada. Portanto, não sabe quais horários já foram ocupados, não bloqueia reservas concorrentes, não grava agendamentos em banco de dados e não confirma horários automaticamente.
@@ -35,11 +33,4 @@ Para oferecer disponibilidade real, impedir conflitos e permitir gestão de agen
 ## Publicação
 https://gusdias-coder.github.io/barbearia-rafael-toledo/agendamento.html
 
-O site institucional aponta para `agendamento.html`. As propostas de planos mensais têm um fluxo separado de consulta pelo WhatsApp.
-
-## Personalizar o modelo
-
-- Edite os serviços, preços e planos em `index.html`. Mantenha os serviços com as mesmas chaves, durações e preços em `assets/js/agendamento.js` para que os links e o resumo do pré-agendamento reflitam o catálogo.
-- Ao mudar os planos, confira também as combinações de serviço e frequência em `assets/js/site.js`.
-- Troque o logotipo em `images/logo.webp` e os retratos em `images/cortes/`. Atualize os textos alternativos e as legendas da galeria para descrever as novas imagens.
-- Atualize os links do WhatsApp, Instagram e Google Maps, os endereços e os horários com os dados aprovados pelo cliente. Use os avisos de catálogo e preço demonstrativos enquanto a tabela for de exemplo.
+O index.html permanece intacto nesta entrega. Os botões atuais continuarão com seus destinos existentes até que o destino do botão de agendamento seja alterado separadamente.
