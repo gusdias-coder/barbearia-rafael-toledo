@@ -28,6 +28,27 @@ document.querySelectorAll("[data-plan]").forEach(link => link.addEventListener("
 matchLink.addEventListener("click", openPlan);
 picker.hidden = false;
 
+const filterBar = document.querySelector(".gallery-filters");
+const cuts = document.querySelectorAll(".cut-card");
+const galleryStatus = document.querySelector("#gallery-status");
+
+filterBar.hidden = false;
+filterBar.addEventListener("click", (event) => {
+  const filter = event.target.closest("[data-cut-filter]");
+  if (!filter) return;
+  const selected = filter.dataset.cutFilter;
+  let visible = 0;
+
+  filterBar.querySelectorAll("[data-cut-filter]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button === filter));
+  });
+  cuts.forEach(cut => {
+    cut.hidden = selected !== "all" && cut.dataset.cut !== selected;
+    if (!cut.hidden) visible++;
+  });
+  galleryStatus.textContent = `${visible} referências de corte exibidas.`;
+});
+
 const plans = {
   corte: { "2": "Essencial", "4": "Ritual" },
   combo: { "2": "Assinatura" }

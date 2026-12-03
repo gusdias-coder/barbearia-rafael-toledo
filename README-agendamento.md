@@ -36,3 +36,10 @@ Para oferecer disponibilidade real, impedir conflitos e permitir gestão de agen
 https://gusdias-coder.github.io/barbearia-rafael-toledo/agendamento.html
 
 O site institucional aponta para `agendamento.html`. As propostas de planos mensais têm um fluxo separado de consulta pelo WhatsApp.
+
+## Personalizar o modelo
+
+- Edite os serviços, preços e planos em `index.html`. Mantenha os serviços com as mesmas chaves, durações e preços em `assets/js/agendamento.js` para que os links e o resumo do pré-agendamento reflitam o catálogo.
+- Ao mudar os planos, confira também as combinações de serviço e frequência em `assets/js/site.js`.
+- Troque o logotipo em `images/logo.webp` e os retratos em `images/cortes/`. Atualize os textos alternativos e as legendas da galeria para descrever as novas imagens.
+- Atualize os links do WhatsApp, Instagram e Google Maps, os endereços e os horários com os dados aprovados pelo cliente. Use os avisos de catálogo e preço demonstrativos enquanto a tabela for de exemplo.

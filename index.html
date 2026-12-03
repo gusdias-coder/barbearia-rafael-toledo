@@ -26,6 +26,7 @@
       <nav aria-label="Navegação principal">
         <a href="#sobre">A barbearia</a>
         <a href="#servicos">Serviços</a>
+        <a href="#cortes">Cortes</a>
         <a href="#planos">Planos mensais</a>
         <a href="#unidades">Unidades</a>
       </nav>
@@ -41,8 +42,8 @@
         <h1 id="hero-title">Seu corte.<br><em>Sua assinatura.</em></h1>
         <p class="hero-copy">Do primeiro papo ao acabamento, cada detalhe é pensado pra combinar com você.</p>
         <div class="actions">
-          <a class="button button-gold" href="agendamento.html">Agendar horário</a>
-          <a class="button button-outline" href="#planos">Conhecer os planos</a>
+          <a class="button button-gold hero-book" href="agendamento.html">Agendar horário</a>
+          <a class="button button-outline" href="#cortes">Explorar os cortes</a>
         </div>
       </div>
       <span class="photo-note">Imagem ilustrativa</span>
@@ -85,14 +86,66 @@
         <div>
           <p class="kicker">Serviços</p>
           <h2 id="services-title">Da tesoura<br><em>à navalha.</em></h2>
-          <p class="section-copy">Veja o que cada serviço inclui e quanto tempo reservar. Consulte o valor com a equipe pelo WhatsApp.</p>
+          <p class="section-copy">Compare o que cada serviço inclui, o tempo de atendimento e o preço.</p>
+          <p class="price-note">Catálogo e preços demonstrativos. Confirme serviços e valores com a barbearia pelo WhatsApp.</p>
         </div>
         <ul class="service-list">
-          <li><div><h3>Corte masculino</h3><p>Degradê, social, flat top e outros estilos. Combine o comprimento e o acabamento com o barbeiro.</p><span class="service-time">Aprox. 30 min</span></div><a class="button button-service" href="agendamento.html?servico=corte" aria-label="Agendar corte masculino">Agendar</a></li>
-          <li><div><h3>Barba</h3><p>Aparo, alinhamento do comprimento e definição do contorno.</p><span class="service-time">Aprox. 30 min</span></div><a class="button button-service" href="agendamento.html?servico=barba" aria-label="Agendar barba">Agendar</a></li>
-          <li><div><h3>Corte e barba</h3><p>Reserve um único atendimento para fazer o cabelo e a barba.</p><span class="service-time">Aprox. 60 min</span></div><a class="button button-service" href="agendamento.html?servico=combo" aria-label="Agendar corte e barba">Agendar</a></li>
-          <li><div><h3>Corte infantil</h3><p>Corte no ritmo dos pequenos, com o estilo combinado com a família.</p><span class="service-time">Aprox. 30 min</span></div><a class="button button-service" href="agendamento.html?servico=infantil" aria-label="Agendar corte infantil">Agendar</a></li>
+          <li>
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.2 8.2 12 12M8.2 15.8 20.2 3.8M15 10l2 2"/></svg></span>
+            <div><h3>Corte masculino</h3><p>Degradê, social e cortes na tesoura com acabamento alinhado.</p><span class="service-time">Aprox. 30 min</span></div>
+            <div class="service-action"><strong>R$ 55</strong><a class="button button-service" href="agendamento.html?servico=corte" aria-label="Agendar corte masculino">Agendar</a></div>
+          </li>
+          <li>
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 6 5 5-8 8a3 3 0 0 1-4.2-4.2ZM15 5l4-3 3 3-3 4"/></svg></span>
+            <div><h3>Barba</h3><p>Aparo, alinhamento do comprimento e definição do contorno.</p><span class="service-time">Aprox. 30 min</span></div>
+            <div class="service-action"><strong>R$ 40</strong><a class="button button-service" href="agendamento.html?servico=barba" aria-label="Agendar barba">Agendar</a></div>
+          </li>
+          <li>
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.2 8.2 12 12M8.2 15.8 20.2 3.8M15 10l2 2"/></svg></span>
+            <div><h3>Corte e barba</h3><p>Cabelo e barba alinhados em um único atendimento.</p><span class="service-time">Aprox. 60 min</span></div>
+            <div class="service-action"><strong>R$ 80</strong><a class="button button-service" href="agendamento.html?servico=combo" aria-label="Agendar corte e barba">Agendar</a></div>
+          </li>
+          <li>
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.2 8.2 12 12M8.2 15.8 20.2 3.8M15 10l2 2"/></svg></span>
+            <div><h3>Corte infantil</h3><p>Corte no ritmo dos pequenos, com o estilo combinado com a família.</p><span class="service-time">Aprox. 30 min</span></div>
+            <div class="service-action"><strong>R$ 50</strong><a class="button button-service" href="agendamento.html?servico=infantil" aria-label="Agendar corte infantil">Agendar</a></div>
+          </li>
+          <li>
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.5 6-11Zm-2 14a3 3 0 0 0 2 1"/></svg></span>
+            <div><h3>Pigmentação de barba</h3><p>Realce do contorno e preenchimento visual de falhas com acabamento discreto.</p><span class="service-time">Aprox. 30 min</span></div>
+            <div class="service-action"><strong>R$ 45</strong><a class="button button-service" href="agendamento.html?servico=pigmentacao" aria-label="Agendar pigmentação de barba">Agendar</a></div>
+          </li>
+          <li>
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13c3-4 7-6 12-5l6 3M5 16c4-3 8-4 13-2"/></svg></span>
+            <div><h3>Design de sobrancelha</h3><p>Ajuste do contorno com acabamento natural.</p><span class="service-time">Aprox. 15 min</span></div>
+            <div class="service-action"><strong>R$ 20</strong><a class="button button-service" href="agendamento.html?servico=sobrancelha" aria-label="Agendar design de sobrancelha">Agendar</a></div>
+          </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="gallery" id="cortes" aria-labelledby="cuts-title">
+      <div class="wrap">
+        <div class="gallery-intro">
+          <div><p class="kicker">Galeria de cortes</p><h2 id="cuts-title">Encontre a sua <em>referência.</em></h2></div>
+          <p>Explore acabamentos e comprimentos para levar uma ideia à cadeira. As imagens são ilustrativas.</p>
+        </div>
+        <div class="gallery-filters" role="group" aria-label="Filtrar estilos de corte" hidden>
+          <button type="button" data-cut-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" data-cut-filter="degrade" aria-pressed="false">Degradê</button>
+          <button type="button" data-cut-filter="tesoura" aria-pressed="false">Tesoura</button>
+          <button type="button" data-cut-filter="barba" aria-pressed="false">Corte e barba</button>
+        </div>
+        <div class="cut-grid">
+          <figure class="cut-card" data-cut="degrade"><img src="images/cortes/low-fade.webp" width="480" height="640" loading="lazy" alt="Perfil com degradê baixo e topo ondulado"><figcaption><h3>Low fade texturizado</h3><p>Degradê baixo com volume no topo.</p></figcaption></figure>
+          <figure class="cut-card" data-cut="tesoura"><img src="images/cortes/social.webp" width="480" height="640" loading="lazy" alt="Corte clássico penteado para trás com risco lateral"><figcaption><h3>Social na tesoura</h3><p>Risco lateral e acabamento clássico.</p></figcaption></figure>
+          <figure class="cut-card" data-cut="barba"><img src="images/cortes/mid-fade-barba.webp" width="480" height="640" loading="lazy" alt="Cabelo crespo com degradê médio e barba desenhada"><figcaption><h3>Mid fade com barba</h3><p>Degradê médio com barba desenhada.</p></figcaption></figure>
+          <figure class="cut-card" data-cut="degrade"><img src="images/cortes/crop-cacheado.webp" width="480" height="640" loading="lazy" alt="Cachos curtos e degradê nas laterais"><figcaption><h3>Crop cacheado</h3><p>Laterais suaves com cachos em evidência.</p></figcaption></figure>
+          <figure class="cut-card" data-cut="barba"><img src="images/cortes/buzz-cut.webp" width="480" height="640" loading="lazy" alt="Cabelo raspado curto com contorno e barba aparada"><figcaption><h3>Buzz cut com barba</h3><p>Comprimento curto com contornos definidos.</p></figcaption></figure>
+          <figure class="cut-card" data-cut="tesoura"><img src="images/cortes/taper-ondulado.webp" width="480" height="640" loading="lazy" alt="Cabelo ondulado penteado para trás e barba alinhada"><figcaption><h3>Ondulado na tesoura</h3><p>Movimento no topo e acabamento na nuca.</p></figcaption></figure>
+        </div>
+        <p class="sr-only" id="gallery-status" role="status"></p>
+        <a class="button button-gold" href="agendamento.html?servico=corte">Solicitar um corte</a>
       </div>
     </section>
 
@@ -101,12 +154,13 @@
         <div class="club-intro">
           <p class="kicker">Clube Rafael Toledo</p>
           <h2 id="club-title">Em dia com <em>seu estilo.</em></h2>
-          <p>Compare as propostas de planos mensais e consulte valores, disponibilidade e condições com a equipe.</p>
+          <p>Compare as opções de assinatura. Os preços abaixo são exemplos para demonstrar o modelo de site.</p>
         </div>
         <div class="plan-grid">
           <article class="plan">
             <p class="kicker">Cabelo</p>
             <h3>Essencial</h3>
+            <p class="plan-price">R$ 99 <span>/ mês</span></p>
             <p class="plan-main">2 cortes <span>por mês</span></p>
             <p>Pra quem gosta de renovar o corte a cada quinze dias.</p>
             <a class="button button-outline" data-plan="Essencial" href="https://wa.me/5551999438562?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20plano%20mensal%20Essencial." target="_blank" rel="noopener noreferrer">Consultar Essencial</a>
@@ -114,6 +168,7 @@
           <article class="plan plan-feature">
             <p class="kicker">Cabelo e barba</p>
             <h3>Assinatura</h3>
+            <p class="plan-price">R$ 139 <span>/ mês</span></p>
             <p class="plan-main">2 combos <span>por mês</span></p>
             <p>Pra alinhar o cabelo e a barba juntos, em duas visitas.</p>
             <a class="button button-gold" data-plan="Assinatura" href="https://wa.me/5551999438562?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20plano%20mensal%20Assinatura." target="_blank" rel="noopener noreferrer">Consultar Assinatura</a>
@@ -121,6 +176,7 @@
           <article class="plan">
             <p class="kicker">Manutenção semanal</p>
             <h3>Ritual</h3>
+            <p class="plan-price">R$ 189 <span>/ mês</span></p>
             <p class="plan-main">4 cortes <span>por mês</span></p>
             <p>Pra quem prefere renovar o acabamento toda semana.</p>
             <a class="button button-outline" data-plan="Ritual" href="https://wa.me/5551999438562?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20plano%20mensal%20Ritual." target="_blank" rel="noopener noreferrer">Consultar Ritual</a>
@@ -141,7 +197,7 @@
             <a class="text-link" id="plan-match-link" href="https://wa.me/5551999438562" target="_blank" rel="noopener noreferrer" hidden>Consultar pelo WhatsApp</a>
           </div>
         </form>
-        <p class="club-note">Planos em proposta. A contratação e as condições dependem da confirmação da barbearia.</p>
+        <p class="club-note">Consulte a equipe para confirmar a oferta, os valores e as condições de contratação.</p>
       </div>
     </section>
 
@@ -189,7 +245,7 @@
           <details><summary>Como faço para marcar um horário?</summary><p>Escolha o serviço, a unidade e a data no <a href="agendamento.html">pré-agendamento</a>. Envie a solicitação pelo WhatsApp e aguarde a confirmação da equipe.</p></details>
           <details><summary>Como consulto um plano mensal?</summary><p>Escolha uma proposta, indique sua unidade de preferência e abra a conversa com a equipe pelo WhatsApp para saber os valores e as condições.</p></details>
           <details><summary>Posso marcar uma visita avulsa?</summary><p>Sim. Use o pré-agendamento e selecione o serviço que você quer fazer naquela visita.</p></details>
-          <details><summary>Onde consulto os preços dos serviços?</summary><p>Pergunte pelo valor do serviço e pela forma de pagamento ao <a href="https://wa.me/5551999438562" target="_blank" rel="noopener noreferrer">falar com a equipe pelo WhatsApp</a>.</p></details>
+          <details><summary>Onde consulto os preços dos serviços?</summary><p>A tabela de <a href="#servicos">serviços</a> mostra valores demonstrativos. Para confirmar preços, disponibilidade e formas de pagamento, <a href="https://wa.me/5551999438562" target="_blank" rel="noopener noreferrer">fale com a equipe pelo WhatsApp</a>.</p></details>
           <details><summary>Como altero um horário já confirmado?</summary><p>Fale com a equipe no mesmo WhatsApp. Informe o serviço, a unidade e a data do atendimento que deseja mudar.</p></details>
         </div>
       </div>

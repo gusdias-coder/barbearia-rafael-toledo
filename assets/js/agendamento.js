@@ -3,10 +3,12 @@
 const CONFIG={
   diasAntecedencia:45,intervaloMinutos:30,
   servicos:[
-    {id:"corte",nome:"Corte masculino",duracao:30,descricao:"Degradê, social, flat top e outros estilos."},
-    {id:"barba",nome:"Barba",duracao:30,descricao:"Aparar, desenhar e alinhar."},
-    {id:"combo",nome:"Corte e barba",duracao:60,descricao:"Os dois serviços na mesma visita."},
-    {id:"infantil",nome:"Corte infantil",duracao:30,descricao:"Atendimento com paciência para os pequenos."}
+    {id:"corte",nome:"Corte masculino",duracao:30,preco:55,descricao:"Degradê, social e cortes na tesoura com acabamento alinhado."},
+    {id:"barba",nome:"Barba",duracao:30,preco:40,descricao:"Aparo, alinhamento do comprimento e definição do contorno."},
+    {id:"combo",nome:"Corte e barba",duracao:60,preco:80,descricao:"Cabelo e barba alinhados em um único atendimento."},
+    {id:"infantil",nome:"Corte infantil",duracao:30,preco:50,descricao:"Corte no ritmo dos pequenos, com o estilo combinado com a família."},
+    {id:"pigmentacao",nome:"Pigmentação de barba",duracao:30,preco:45,descricao:"Realce do contorno e preenchimento visual de falhas com acabamento discreto."},
+    {id:"sobrancelha",nome:"Design de sobrancelha",duracao:15,preco:20,descricao:"Ajuste do contorno com acabamento natural."}
   ],
   unidades:[
     {id:"mangueira",nome:"Passo da Mangueira",endereco:"Av. Eng. Francisco Rodolfo Simch, 207",whatsapp:"5551999438562",funcionamento:{1:["09:00","20:00"],2:["09:00","20:00"],3:["09:00","20:00"],4:["09:00","20:00"],5:["09:00","20:00"],6:["09:00","20:00"]}},
@@ -51,7 +53,7 @@ function renderServices(){
   const button = document.createElement("button");
   button.type = "button";
   button.className = "option-card";
-  button.innerHTML = '<span class="option-title">' + safe(item.nome) + '</span><span class="option-desc">' + safe(item.descricao) + '</span><span class="option-meta">Aprox. ' + item.duracao + ' min</span>';
+  button.innerHTML = '<span class="option-title">' + safe(item.nome) + '</span><span class="option-desc">' + safe(item.descricao) + '</span><span class="option-meta">Aprox. ' + item.duracao + ' min · R$ ' + item.preco + ' (exemplo)</span>';
   button.addEventListener("click",()=>{
    state.servico = item;
    state.data = null;
@@ -111,9 +113,9 @@ function renderTimes(){
  const note=document.createElement("p");note.className="availability-note";note.textContent="Opções geradas pelo horário de funcionamento cadastrado. A disponibilidade real será confirmada pela equipe no WhatsApp.";content.append(grid,note);
 }
 function renderSummary(){
- const rows=[["Serviço",state.servico.nome],["Unidade",state.unidade.nome],["Endereço",state.unidade.endereco],["Data",prettyDate(state.data)],["Horário",state.horario||"A combinar"],["Duração estimada","Aproximadamente "+state.servico.duracao+" minutos"]];
+ const rows=[["Serviço",state.servico.nome],["Unidade",state.unidade.nome],["Endereço",state.unidade.endereco],["Data",prettyDate(state.data)],["Horário",state.horario||"A combinar"],["Duração estimada","Aproximadamente "+state.servico.duracao+" minutos"],["Preço demonstrativo","R$ "+state.servico.preco]];
  const box=document.createElement("div");box.className="summary";rows.forEach(([k,v])=>{const row=document.createElement("div");row.className="summary-row";row.innerHTML="<span>"+safe(k)+"</span><strong>"+safe(v)+"</strong>";box.append(row)});
- const note=document.createElement("p");note.className="summary-footnote";note.textContent="Este envio é uma solicitação, não uma confirmação automática. Seu horário só estará confirmado depois da resposta da equipe.";
+ const note=document.createElement("p");note.className="summary-footnote";note.textContent="O valor acima é demonstrativo. A equipe confirma o preço e a disponibilidade pelo WhatsApp.";
  const link=document.createElement("a");link.className="whatsapp-button";link.href=whatsUrl();link.target="_blank";link.rel="noopener noreferrer";link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.2 1.6 6L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4ZM12.1 21.7c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 1 1 8.1 4.6Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.2-.6-.4Z"/></svg>Enviar pelo WhatsApp <span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>';
  content.append(box,note,link);
 }
